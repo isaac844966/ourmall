@@ -18,13 +18,19 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/logo.jpg",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.dev.ourmall"
     },
     "web": {
       "favicon": "./assets/logo.jpg"
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "cbfef15a-4a6a-4218-ad5d-9e9a811380a1"
+      }
+    }
   }
 }
