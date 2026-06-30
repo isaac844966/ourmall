@@ -26,7 +26,11 @@ When the user hits checkout, here's what happens step by step:
 5. We **decrement stock** for each item
 6. Finally, we **clear the cart**
 
-For the discount distribution — say the cart total is 250 and there's a 10% discount (25). If SubOrder A is worth 150 (60%) and SubOrder B is worth 100 (40%), then A gets 15 off and B gets 10 off. This keeps things fair per vendor.
+There are two cart discount tiers:
+- Spend over €100 after product discounts → **5% off**
+- Spend over €200 after product discounts → **10% off**
+
+The cart discount is distributed proportionally across sub-orders and down to each item. So if SubOrder A is worth €150 (60%) and SubOrder B is worth €100 (40%) of a €250 total, and the cart discount is €25 — A gets €15 off and B gets €10 off. Each item within a sub-order also gets its proportional share tracked as `paidAmount`, which is what we use for refunds.
 
 ## 3. Item-Level Cancellation & Refund
 
@@ -35,9 +39,17 @@ Cancellation can happen at two levels — cancel a single item, or cancel the en
 The rule is straightforward: you can only cancel items that are still `pending` or `confirmed`. Once something is `shipped` or `delivered`, it's too late.
 
 When an item gets cancelled:
-- The refund is the **actual amount paid** for that item — this accounts for both product discounts and the item's proportional share of any cart-level discount
+- The refund is the **actual amount paid** (`paidAmount`) for that item — this accounts for both product discounts and the item's proportional share of any cart-level discount
 - Stock gets **restored** back to the product
 - Sub-order and order totals are **recalculated** without the cancelled items
+
+**Refund example:**
+- Smart Watch: base price €199.99, product discount -€30 → unit price €169.99
+- Headphones: base price €89.99, no discount → unit price €89.99
+- Cart total after product discounts: €259.98 → 10% cart discount = -€26.00
+- Smart Watch's share of cart discount: €26 × (169.99 / 259.98) ≈ €17.00
+- Smart Watch `paidAmount`: €169.99 - €17.00 = **€152.99**
+- If cancelled, refund = **€152.99** (not €199.99 or €169.99)
 
 The order status updates automatically based on what's left:
 - Everything still active → `active`
