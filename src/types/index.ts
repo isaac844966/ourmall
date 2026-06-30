@@ -104,6 +104,7 @@ export interface OrderItem {
   unitPrice: number;
   discount: number;
   total: number;
+  paidAmount: number;
   status: OrderItemStatus;
   cancelledAt?: number;
   refundAmount?: number;
