@@ -382,7 +382,7 @@ export async function cancelOrderItem(
 
     item.status = 'cancelled';
     item.cancelledAt = Date.now();
-    item.refundAmount = item.paidAmount;
+    item.refundAmount = item.paidAmount ?? item.total;
 
     const product = getProductById(item.productId);
     if (product) {
@@ -391,7 +391,7 @@ export async function cancelOrderItem(
 
     const activeItems = subOrder.items.filter(i => i.status !== 'cancelled');
     subOrder.total = Math.round(
-      activeItems.reduce((s, i) => s + i.paidAmount, 0) * 100
+      activeItems.reduce((s, i) => s + (i.paidAmount ?? i.total), 0) * 100
     ) / 100;
 
     order.refundedAmount = Math.round(
@@ -431,7 +431,7 @@ export async function cancelFullOrder(orderId: string): Promise<Order> {
         if (item.status === 'pending' || item.status === 'confirmed') {
           item.status = 'cancelled';
           item.cancelledAt = Date.now();
-          item.refundAmount = item.paidAmount;
+          item.refundAmount = item.paidAmount ?? item.total;
 
           const product = getProductById(item.productId);
           if (product) {
@@ -441,7 +441,7 @@ export async function cancelFullOrder(orderId: string): Promise<Order> {
       }
       const activeItems = subOrder.items.filter(i => i.status !== 'cancelled');
       subOrder.total = Math.round(
-        activeItems.reduce((s, i) => s + i.paidAmount, 0) * 100
+        activeItems.reduce((s, i) => s + (i.paidAmount ?? i.total), 0) * 100
       ) / 100;
     }
 

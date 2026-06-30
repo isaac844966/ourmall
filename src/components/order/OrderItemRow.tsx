@@ -33,7 +33,7 @@ export function OrderItemRow({ item, onCancel }: OrderItemRowProps) {
         )}
 
         <View style={styles.footer}>
-          <CustomText variant="h2" style={styles.total}>{formatCurrency(item.paidAmount)}</CustomText>
+          <CustomText variant="h2" style={styles.total}>{formatCurrency(item.paidAmount ?? item.total)}</CustomText>
           {canCancel && onCancel && (
             <Button title="Cancel" variant="danger" size="sm" onPress={onCancel} />
           )}
