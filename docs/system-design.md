@@ -35,7 +35,7 @@ Cancellation can happen at two levels — cancel a single item, or cancel the en
 The rule is straightforward: you can only cancel items that are still `pending` or `confirmed`. Once something is `shipped` or `delivered`, it's too late.
 
 When an item gets cancelled:
-- The refund is calculated as **unit price x quantity** for that item
+- The refund is the **actual amount paid** for that item — this accounts for both product discounts and the item's proportional share of any cart-level discount
 - Stock gets **restored** back to the product
 - Sub-order and order totals are **recalculated** without the cancelled items
 
